@@ -1,4 +1,3 @@
-@@ -0,0 +1,15 @@
 {
   "name": "rezeptbuch-server",
   "version": "1.0.0",
@@ -10,6 +9,7 @@
     "dev": "node --watch src/index.js"
   },
   "dependencies": {
+    "better-sqlite3": "^13.2.0",
     "cors": "^2.8.6",
     "express": "^4.22.3"
   }

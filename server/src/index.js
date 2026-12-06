@@ -1,6 +1,6 @@
-@@ -0,0 +1,16 @@
 import express from 'express';
 import cors from 'cors';
+import db from './db.js';
 
 const app = express();
 const PORT = process.env.PORT || 3001;
