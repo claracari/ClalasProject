@@ -1,6 +1,6 @@
 import { Router } from 'express'; //import Router so wecan define recipes URL routes
 import db from '../db.js'; //import database connection (ermöglicht read and write recipe data)
-
+import { validateRecipe } from '../validation.js';
 const router = Router();
 
 function findRecipe(id, userId) { //find recipe
@@ -65,7 +65,7 @@ const createRecipe = db.transaction((userId, data) => {
     )
     .run(userId, data.title, data.description, data.category, data.servings, data.prepTime, data.instructions);
   
-saveIngredients(result.lastInsertRowid, data.ingredients || []);
+  saveIngredients(result.lastInsertRowid, data.ingredients);
   return result.lastInsertRowid;
 });
 
@@ -77,11 +77,16 @@ const updateRecipe = db.transaction((recipeId, data) => {
      WHERE id = ?`
  ).run(data.title, data.description, data.category, data.servings, data.prepTime, data.instructions, recipeId);
 
-  saveIngredients(recipeId, data.ingredients || []);
+  saveIngredients(recipeId, data.ingredients);
 });
 
 router.post('/', (req, res) => {
-  const id = createRecipe(req.user.id, req.body);
+  const { errors, data } = validateRecipe(req.body);
+  if (Object.keys(errors).length > 0) {
+    return res.status(400).json({ error: 'Ungültige Eingaben', fields: errors });
+  }
+
+  const id = createRecipe(req.user.id, data);
   res.status(201).json(toRecipe(findRecipe(id, req.user.id), true));
 });
 
@@ -90,7 +95,12 @@ router.put('/:id', (req, res) => {
   if (!recipe) {
     return res.status(404).json({ error: 'Rezept nicht gefunden' });
   }
-updateRecipe(recipe.id, req.body);
+ const { errors, data } = validateRecipe(req.body);
+  if (Object.keys(errors).length > 0) {
+    return res.status(400).json({ error: 'Ungültige Eingaben', fields: errors });
+  }
+
+  updateRecipe(recipe.id, data);
   res.json(toRecipe(findRecipe(recipe.id, req.user.id), true));
 });
 
