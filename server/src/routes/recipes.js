@@ -6,12 +6,46 @@ const router = Router();
 function findRecipe(id, userId) { //find recipe
   return db.prepare('SELECT * FROM recipes WHERE id = ? AND user_id = ?').get(id, userId); //Looks up one recipe and checks user_id to verify access
 }
+function getIngredients(recipeId) {
+  return db
+    .prepare('SELECT id, name, amount, unit FROM ingredients WHERE recipe_id = ? ORDER BY position')
+    .all(recipeId);
+}
 
+function saveIngredients(recipeId, ingredients) {
+  db.prepare('DELETE FROM ingredients WHERE recipe_id = ?').run(recipeId);
+
+  const insert = db.prepare(
+    'INSERT INTO ingredients (recipe_id, name, amount, unit, position) VALUES (?, ?, ?, ?, ?)'
+  );
+  ingredients.forEach((ing, index) => {
+    insert.run(recipeId, ing.name, ing.amount || null, ing.unit || null, index);
+  });
+}
+
+// DB-Spalten in das Format für das Frontend umwandeln
+function toRecipe(row, withIngredients = false) {
+  const recipe = {
+    id: row.id,
+    title: row.title,
+    description: row.description,
+    category: row.category,
+    servings: row.servings,
+    prepTime: row.prep_time,
+    instructions: row.instructions,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+  };
+  if (withIngredients) {
+    recipe.ingredients = getIngredients(row.id);
+  }
+  return recipe;
+}
 router.get('/', (req, res) => { //GET to fetch all recipes
-  const recipes = db
+  const rows = db
     .prepare('SELECT * FROM recipes WHERE user_id = ? ORDER BY created_at DESC') //selects all recipes by user_id (newest first)
     .all(req.user.id);
-  res.json(recipes); //sends back as json
+  res.json(rows.map((row) => toRecipe(row))); //sends back as json
 });
 
 router.get('/:id', (req, res) => { //GET to fetch one specific recipe
@@ -19,37 +53,45 @@ router.get('/:id', (req, res) => { //GET to fetch one specific recipe
   if (!recipe) {
     return res.status(404).json({ error: 'Rezept nicht gefunden' }); //no matching recipe by user (404 not found)
   }
-  res.json(recipe);
+  res.json(toRecipe(recipe, true));
 });
 
-router.post('/', (req, res) => { //POST to create new recipes from data sent in request body
-  const { title, description, category, servings, prepTime, instructions } = req.body; //expected recipe fields in req.body
+const createRecipe = db.transaction((userId, data) => {
 
   const result = db
     .prepare(
       `INSERT INTO recipes (user_id, title, description, category, servings, prep_time, instructions)
        VALUES (?, ?, ?, ?, ?, ?, ?)` //Insert the new row safely using placeholder (? - protect against SQL injection)
     )
-    .run(req.user.id, title, description, category, servings, prepTime, instructions);
-
-  res.status(201).json(findRecipe(result.lastInsertRowid, req.user.id)); //fetch the new row and return 201 (Created)
+    .run(userId, data.title, data.description, data.category, data.servings, data.prepTime, data.instructions);
+  
+saveIngredients(result.lastInsertRowid, data.ingredients || []);
+  return result.lastInsertRowid;
 });
 
-router.put('/:id', (req, res) => { //PUT /:id Update an existing Recipe by id
-  const recipe = findRecipe(req.params.id, req.user.id);
-  if (!recipe) {
-    return res.status(404).json({ error: 'Rezept nicht gefunden' }); //no matching recipe by user (404 not found)
-  }
-
-  const { title, description, category, servings, prepTime, instructions } = req.body;
+const updateRecipe = db.transaction((recipeId, data) => {
   db.prepare( //update the fields and refresh the update time to the current time
     `UPDATE recipes
      SET title = ?, description = ?, category = ?, servings = ?, prep_time = ?,
          instructions = ?, updated_at = datetime('now')
      WHERE id = ?`
-  ).run(title, description, category, servings, prepTime, instructions, recipe.id);
+ ).run(data.title, data.description, data.category, data.servings, data.prepTime, data.instructions, recipeId);
 
-  res.json(findRecipe(recipe.id, req.user.id)); //send back the updated Recipe
+  saveIngredients(recipeId, data.ingredients || []);
+});
+
+router.post('/', (req, res) => {
+  const id = createRecipe(req.user.id, req.body);
+  res.status(201).json(toRecipe(findRecipe(id, req.user.id), true));
+});
+
+router.put('/:id', (req, res) => {
+  const recipe = findRecipe(req.params.id, req.user.id);
+  if (!recipe) {
+    return res.status(404).json({ error: 'Rezept nicht gefunden' });
+  }
+updateRecipe(recipe.id, req.body);
+  res.json(toRecipe(findRecipe(recipe.id, req.user.id), true));
 });
 
 router.delete('/:id', (req, res) => { //Delete recipe by id
