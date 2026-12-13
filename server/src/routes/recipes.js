@@ -6,6 +6,7 @@ const router = Router();
 function findRecipe(id, userId) { //find recipe
   return db.prepare('SELECT * FROM recipes WHERE id = ? AND user_id = ?').get(id, userId); //Looks up one recipe and checks user_id to verify access
 }
+
 function getIngredients(recipeId) {
   return db
     .prepare('SELECT id, name, amount, unit FROM ingredients WHERE recipe_id = ? ORDER BY position')
@@ -41,10 +42,32 @@ function toRecipe(row, withIngredients = false) {
   }
   return recipe;
 }
+
+
+// GET /api/recipes?search=...&category=...
+// search durchsucht den Titel und die Zutaten
 router.get('/', (req, res) => { //GET to fetch all recipes
-  const rows = db
-    .prepare('SELECT * FROM recipes WHERE user_id = ? ORDER BY created_at DESC') //selects all recipes by user_id (newest first)
-    .all(req.user.id);
+  const search = (req.query.search || '').trim();
+  const category = req.query.category || '';
+
+  let sql = 'SELECT * FROM recipes r WHERE r.user_id = ?';
+  const params = [req.user.id];
+
+  if (search) {
+    sql += ` AND (r.title LIKE ? OR EXISTS (
+      SELECT 1 FROM ingredients i WHERE i.recipe_id = r.id AND i.name LIKE ?
+    ))`;
+    params.push(`%${search}%`, `%${search}%`);
+  }
+
+  if (category) {
+    sql += ' AND r.category = ?';
+    params.push(category);
+  }
+
+  sql += ' ORDER BY r.created_at DESC';
+
+  const rows = db.prepare(sql).all(...params);
   res.json(rows.map((row) => toRecipe(row))); //sends back as json
 });
 
