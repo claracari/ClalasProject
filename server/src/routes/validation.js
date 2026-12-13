@@ -1,4 +1,3 @@
-@@ -0,0 +1,69 @@
 import { CATEGORIES } from './categories.js';
 
 function toOptionalNumber(value) {
