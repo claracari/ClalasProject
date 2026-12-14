@@ -149,6 +149,20 @@ textarea:focus {
 
 /* Recipe View */
 
+.filter-bar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.filter-bar input {
+  flex: 2;
+}
+
+.filter-bar select {
+  flex: 1;
+}
+
 .page-header {
   display: flex;
   align-items: center;
@@ -207,4 +221,50 @@ textarea:focus {
   color: #6b645c;
   text-align: center;
   padding: 40px 0;
+}
+
+/* Detailpage */
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 16px;
+  text-decoration: none;
+}
+
+.recipe-detail h1 {
+  margin: 8px 0;
+}
+
+.lead {
+  font-size: 1.1rem;
+  color: #6b645c;
+}
+
+.recipe-columns {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 32px;
+  margin-top: 24px;
+}
+
+.ingredient-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ingredient-list li {
+  padding: 6px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.ingredient-amount {
+  display: inline-block;
+  min-width: 80px;
+  font-weight: 600;
+}
+
+.instructions {
+  white-space: pre-line;
+  line-height: 1.6;
 }
