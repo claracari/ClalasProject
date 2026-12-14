@@ -44,4 +44,6 @@ export const api = {
   register: (username, password) =>
     request('/auth/register', { method: 'POST', body: { username, password } }),
   me: (auth) => request('/auth/me', { auth }),
+
+  getRecipes: () => request('/recipes'),
 };
