@@ -53,5 +53,6 @@ export const api = {
     return request(`/recipes${query ? `?${query}` : ''}`);
   },
   getRecipe: (id) => request(`/recipes/${id}`),
+    createRecipe: (recipe) => request('/recipes', { method: 'POST', body: recipe }),
   getCategories: () => request('/categories'),
 };
