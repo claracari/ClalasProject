@@ -224,6 +224,11 @@ textarea:focus {
 }
 
 /* Detailpage */
+.detail-actions {
+  float: right;
+  display: flex;
+  gap: 8px;
+}
 
 .back-link {
   display: inline-block;
@@ -293,4 +298,8 @@ legend {
   grid-template-columns: 80px 100px 1fr auto;
   gap: 8px;
   margin-bottom: 8px;
+}
+
+.cancel-link {
+  margin-top: 12px;
 }
