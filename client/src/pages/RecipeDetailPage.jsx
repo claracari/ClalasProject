@@ -33,6 +33,12 @@ function RecipeDetailPage() {
         ← Zurück zur Übersicht
       </Link>
 
+<div className="detail-actions">
+        <Link to={`/recipes/${recipe.id}/edit`} className="btn">
+          Bearbeiten
+        </Link>
+      </div>
+
       <span className="badge">{recipe.category}</span>
       <h1>{recipe.title}</h1>
       {recipe.description && <p className="lead">{recipe.description}</p>}
