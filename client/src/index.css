@@ -8,3 +8,45 @@ body {
   color: #2d2a26;
   background: #faf7f2;
 }
+
+a {
+  color: #b5562b;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  background: #b5562b;
+  color: #fff;
+}
+
+.navbar-brand {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #fff;
+  text-decoration: none;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.navbar-links a {
+  color: #fff;
+  text-decoration: none;
+  padding: 4px 0;
+}
+
+.navbar-links a.active {
+  border-bottom: 2px solid #fff;
+}
