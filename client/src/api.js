@@ -1,0 +1,47 @@
+const BASE_URL = '/api';
+
+export class ApiError extends Error {
+  constructor(message, status, fields) {
+    super(message);
+    this.status = status;
+    this.fields = fields || {};
+  }
+}
+
+export function encodeCredentials(username, password) {
+  return btoa(`${username}:${password}`);
+}
+
+async function request(path, { method = 'GET', body, auth } = {}) {
+  const headers = {};
+  const credentials = auth || localStorage.getItem('auth');
+
+  if (credentials) {
+    headers.Authorization = `Basic ${credentials}`;
+  }
+  if (body) {
+    headers['Content-Type'] = 'application/json';
+  }
+
+  const res = await fetch(BASE_URL + path, {
+    method,
+    headers,
+    body: body ? JSON.stringify(body) : undefined,
+  });
+
+  if (res.status === 204) {
+    return null;
+  }
+
+  const data = await res.json().catch(() => null);
+  if (!res.ok) {
+    throw new ApiError(data?.error || 'Unbekannter Fehler', res.status, data?.fields);
+  }
+  return data;
+}
+
+export const api = {
+  register: (username, password) =>
+    request('/auth/register', { method: 'POST', body: { username, password } }),
+  me: (auth) => request('/auth/me', { auth }),
+};
