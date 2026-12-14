@@ -44,4 +44,14 @@ export const api = {
   register: (username, password) =>
     request('/auth/register', { method: 'POST', body: { username, password } }),
   me: (auth) => request('/auth/me', { auth }),
+
+  getRecipes: ({ search, category } = {}) => {
+    const params = new URLSearchParams();
+    if (search) params.set('search', search);
+    if (category) params.set('category', category);
+    const query = params.toString();
+    return request(`/recipes${query ? `?${query}` : ''}`);
+  },
+  getRecipe: (id) => request(`/recipes/${id}`),
+  getCategories: () => request('/categories'),
 };
