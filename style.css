@@ -26,7 +26,7 @@ main {
     box-shadow: 0 2px 4px rgba(0,0,0,0.05);
 }
 .logo {
-    color: #e67e22;
+    color: #25e622;
     font-size: 1.5rem;
 }
 .nav-links {
@@ -42,10 +42,10 @@ main {
     transition: color 0.2s;
 }
 .nav-links a:hover, .nav-links a.active {
-    color: #e67e22;
+    color: #25e622;
 }
 .btn-login {
-    background-color: #e67e22;
+    background-color: #25e622;
     color: white !important;
     padding: 0.5rem 1rem;
     border-radius: 4px;
@@ -73,7 +73,7 @@ main {
 /* Buttons */
 .btn-primary, .btn-secondary {
     display: inline-block;
-    background-color: #e67e22;
+    background-color: #25e622;
     color: white;
     padding: 0.75rem 1.5rem;
     border-radius: 4px;
@@ -83,7 +83,7 @@ main {
     font-weight: 600;
 }
 .btn-primary:hover, .btn-secondary:hover {
-    background-color: #d35400;
+    background-color: #00d320;
 }
 .full-width {
     width: 100%;
@@ -193,7 +193,7 @@ button:disabled {
 }
 .form-group input:focus, .form-group textarea:focus {
     outline: none;
-    border-color: #e67e22;
+    border-color: #25e622;
 }
 
 /* Password Match Indicator Dot */
@@ -215,7 +215,7 @@ button:disabled {
     transition: background-color 0.2s;
 }
 .match-dot.red {
-    background-color: #e74c3c;
+    background-color: #3ce76d;
 }
 .match-dot.green {
     background-color: #2ecc71;
@@ -231,7 +231,7 @@ button:disabled {
     margin-bottom: 0.5rem;
 }
 .auth-links a {
-    color: #e67e22;
+    color: #25e622;
     text-decoration: none;
     font-weight: 500;
 }
@@ -244,8 +244,8 @@ button:disabled {
     margin-bottom: 1.25rem;
 }
 .error-message {
-    background-color: #fde8e8;
-    color: #c53030;
+    background-color: #e9fde8;
+    color: #30c54e;
     padding: 0.75rem;
     border-radius: 4px;
     font-size: 0.9rem;
@@ -253,7 +253,7 @@ button:disabled {
     text-align: center;
 }
 .error-message a {
-    color: #c53030;
+    color: #30c54e;
     text-decoration: underline;
     font-weight: bold;
 }

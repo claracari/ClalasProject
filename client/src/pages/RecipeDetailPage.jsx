@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api.js';
 
 function RecipeDetailPage() {
   const { id } = useParams();
+  const navigate = useNavigate();
   const [recipe, setRecipe] = useState(null);
   const [error, setError] = useState('');
+  const [deleteError, setDeleteError] = useState('');
 
   useEffect(() => {
     api
@@ -13,6 +15,18 @@ function RecipeDetailPage() {
       .then(setRecipe)
       .catch((err) => setError(err.message));
   }, [id]);
+
+    async function handleDelete() {
+    if (!window.confirm(`Rezept "${recipe.title}" wirklich löschen?`)) {
+      return;
+    }
+    try {
+      await api.deleteRecipe(id);
+      navigate('/');
+    } catch (err) {
+      setDeleteError(err.message);
+    }
+  }
 
   if (error) {
     return (
@@ -37,7 +51,12 @@ function RecipeDetailPage() {
         <Link to={`/recipes/${recipe.id}/edit`} className="btn">
           Bearbeiten
         </Link>
+        <button type="button" className="btn btn-danger" onClick={handleDelete}>
+          Löschen
+        </button>
       </div>
+
+      {deleteError && <p className="alert alert-error">{deleteError}</p>}
 
       <span className="badge">{recipe.category}</span>
       <h1>{recipe.title}</h1>
