@@ -5,12 +5,12 @@
 body {
   margin: 0;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  color: #2d2a26;
+  color: #262d28;
   background: #faf7f2;
 }
 
 a {
-  color: #b5562b;
+  color: #1c884b;
 }
 
 .container {
@@ -24,7 +24,7 @@ a {
   align-items: center;
   justify-content: space-between;
   padding: 12px 24px;
-  background: #b5562b;
+  background: #1c884b;
   color: #fff;
 }
 
@@ -80,7 +80,7 @@ a {
   border: 1px solid #ccc;
   border-radius: 6px;
   background: #fff;
-  color: #2d2a26;
+  color: #262d28;
   font-size: 1rem;
   text-decoration: none;
   cursor: pointer;
@@ -92,13 +92,23 @@ a {
 }
 
 .btn-primary {
-  background: #b5562b;
-  border-color: #b5562b;
+  background: #1c884b;
+  border-color: #1c884b;
   color: #fff;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: #9a4622;
+  background: #229a34;
+}
+
+.btn-danger {
+  border-color: #2bc049;
+  color: #2bc049;
+}
+
+.btn-danger:hover {
+  background: #2bc049;
+  color: #fff;
 }
 
 .btn-small {
@@ -144,7 +154,7 @@ input:focus,
 select:focus,
 textarea:focus {
   outline: 2px solid #e8a77f;
-  border-color: #b5562b;
+  border-color: #1c884b;
 }
 
 /* Recipe View */
@@ -213,7 +223,7 @@ textarea:focus {
   padding: 2px 8px;
   border-radius: 12px;
   background: #f6e3d6;
-  color: #9a4622;
+  color: #229a34;
   font-size: 0.8rem;
 }
 
@@ -302,4 +312,20 @@ legend {
 
 .cancel-link {
   margin-top: 12px;
+}
+
+
+/* Validierung */
+
+.invalid,
+input.invalid,
+select.invalid,
+textarea.invalid {
+  border-color: #2bc049;
+}
+
+.field-error {
+  color: #2bc049;
+  font-size: 0.9rem;
+  margin: 4px 0 0;
 }
