@@ -7,6 +7,7 @@ import RegisterPage from './pages/RegisterPage.jsx';
 import RecipeListPage from './pages/RecipeListPage.jsx';
 import RecipeDetailPage from './pages/RecipeDetailPage.jsx';
 import NewRecipePage from './pages/NewRecipePage.jsx';
+import EditRecipePage from './pages/EditRecipePage.jsx';
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
               <Route path="/" element={<RecipeListPage />} />
               <Route path="/recipes/new" element={<NewRecipePage />} />
               <Route path="/recipes/:id" element={<RecipeDetailPage />} />
+              <Route path="/recipes/:id/edit" element={<EditRecipePage />} />
             </Route>
           </Routes>
         </main>
