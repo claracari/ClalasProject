@@ -9,7 +9,9 @@ export class ApiError extends Error {
 }
 
 export function encodeCredentials(username, password) {
-  return btoa(`${username}:${password}`);
+// btoa() kann nur Latin-1, deshalb vorher als UTF-8 kodieren (z. B. für Umlaute oder €)
+  const bytes = new TextEncoder().encode(`${username}:${password}`);
+  return btoa(String.fromCharCode(...bytes));
 }
 
 async function request(path, { method = 'GET', body, auth } = {}) {

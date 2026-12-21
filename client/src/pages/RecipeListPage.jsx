@@ -29,6 +29,13 @@ function RecipeListPage() {
       .finally(() => setLoading(false));
   }, [search, category]);
 
+  // Suchfeld anpassen, wenn sich die URL von außen ändert (z. B. Klick auf "Alle Rezepte")
+  useEffect(() => {
+    if (searchInput.trim() !== search) {
+      setSearchInput(search);
+    }
+  }, [search]);
+
   // Suche erst nach kurzer Pause abschicken, nicht bei jedem Tastendruck
   useEffect(() => {
     const timeout = setTimeout(() => {
