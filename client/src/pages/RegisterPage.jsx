@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { api } from '../api.js';
 import { useAuth } from '../context/AuthContext.jsx';
+import { validateCredentials } from '../validation.js';
 
 function RegisterPage() {
 const { user, login } = useAuth();
@@ -10,6 +11,7 @@ const { user, login } = useAuth();
   const [password, setPassword] = useState('');
   const [passwordRepeat, setPasswordRepeat] = useState('');
   const [error, setError] = useState('');
+  onst [fieldErrors, setFieldErrors] = useState({});
   const [loading, setLoading] = useState(false);
 
   if (user) {
@@ -20,10 +22,12 @@ const { user, login } = useAuth();
     e.preventDefault();
     setError('');
 
+    const errors = validateCredentials(username, password);
     if (password !== passwordRepeat) {
-      setError('Die Passwörter stimmen nicht überein');
-      return;
+      errors.passwordRepeat = 'the Passwords do not compare';
     }
+    setFieldErrors(errors);
+    if (Object.keys(errors).length > 0) return;
 
     setLoading(true);
     try {
@@ -42,7 +46,7 @@ const { user, login } = useAuth();
     <div className="card auth-card">
       <h1>Registrieren</h1>
       {error && <p className="alert alert-error">{error}</p>}
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} noValidate>
         <div className="form-group">
           <label htmlFor="username">Benutzername</label>
           <input
@@ -50,7 +54,9 @@ const { user, login } = useAuth();
             value={username}
             onChange={(e) => setUsername(e.target.value)}
             autoComplete="username"
+            className={fieldErrors.username ? 'invalid' : ''}
           />
+          {fieldErrors.username && <p className="field-error">{fieldErrors.username}</p>}
         </div>
         <div className="form-group">
           <label htmlFor="password">Passwort</label>
@@ -60,7 +66,9 @@ const { user, login } = useAuth();
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             autoComplete="new-password"
+            className={fieldErrors.password ? 'invalid' : ''}
           />
+          {fieldErrors.password && <p className="field-error">{fieldErrors.password}</p>}
         </div>
         <div className="form-group">
           <label htmlFor="passwordRepeat">Passwort wiederholen</label>
@@ -70,7 +78,9 @@ const { user, login } = useAuth();
             value={passwordRepeat}
             onChange={(e) => setPasswordRepeat(e.target.value)}
             autoComplete="new-password"
+            className={fieldErrors.passwordRepeat ? 'invalid' : ''}
           />
+          {fieldErrors.passwordRepeat && <p className="field-error">{fieldErrors.passwordRepeat}</p>}
         </div>
         <button type="submit" className="btn btn-primary" disabled={loading}>
           {loading ? 'Registrieren …' : 'Registrieren'}

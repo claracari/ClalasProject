@@ -57,5 +57,6 @@ export const api = {
   getRecipe: (id) => request(`/recipes/${id}`),
     createRecipe: (recipe) => request('/recipes', { method: 'POST', body: recipe }),
     updateRecipe: (id, recipe) => request(`/recipes/${id}`, { method: 'PUT', body: recipe }),
+  deleteRecipe: (id) => request(`/recipes/${id}`, { method: 'DELETE' }),
   getCategories: () => request('/categories'),
 };
